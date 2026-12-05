@@ -102,7 +102,7 @@ p{margin:0 0 14px}
 
     <div class="stack">
       <button class="btn" data-a="tomorrow" type="button">Si</button>
-      <button class="btn ghost" data-a="time" type="button">no💔</button>
+      <button class="btn ghost" data-a="no" type="button">no💔</button>
     </div>
   </div>
 </section>
@@ -195,8 +195,8 @@ $('#open').addEventListener('click', function () {
       Swal.fire({
         icon: 'error',
         title: 'Ups...',
-        text: 'Esta opción no está disponible. Inténtalo de nuevo 💙',
-        confirmButtonText: 'Entendido',
+        text: 'no puedes negarte a hablarme 😥',
+        confirmButtonText: 'ok',
         confirmButtonColor: '#e596ad',
         background: '#1b2547',
         color: '#f6f1f7'
@@ -206,17 +206,34 @@ $('#open').addEventListener('click', function () {
 
   $('#s-ask2').addEventListener('click', function (e) {
     var b = e.target.closest('button');
-    if (!b || b.dataset.a !== 'tomorrow') return;
+    if (!b) return;
 
-    answer.when = 'mañana';
-    track('answer', { talk: 'yes', when: 'mañana' });
-    finish();
+    if (b.dataset.a === 'tomorrow') {
+      answer.when = 'mañana';
+      track('answer', { talk: 'yes', when: 'mañana' });
+      finish();
+      return;
+    }
+
+    if (b.dataset.a === 'no') {
+      track('response_blocked', { choice: 'No quiero esperar' });
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Ups...',
+        text: 'Cómo que no? 😥 ya no me amas?',
+        confirmButtonText: 'ok',
+        confirmButtonColor: '#e596ad',
+        background: '#1b2547',
+        color: '#f6f1f7'
+      });
+    }
   });
 
   function finish() {
-    $('#doneHand').textContent = 'gracias, mi amor';
+    $('#doneHand').textContent = 'okay';
     $('#doneTitle').textContent = 'Entonces nos vemos mañana';
-    $('#doneText').textContent = 'Voy con calma y con ganas de escucharte.';
+    $('#doneText').textContent = '😥';
     track('completed', { talk: 'yes', when: 'mañana' });
     go('s-done');
   }
@@ -225,8 +242,8 @@ $('#open').addEventListener('click', function () {
     track('close');
     Swal.fire({
       icon: 'success',
-      title: 'Gracias 💙',
-      text: 'Tu respuesta quedó registrada.',
+      title: 'Gracias por tu respuesta',
+      text: '👍',
       confirmButtonText: 'Cerrar',
       confirmButtonColor: '#e596ad',
       background: '#1b2547',
