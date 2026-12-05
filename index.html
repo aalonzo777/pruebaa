@@ -144,7 +144,6 @@ p{margin:0 0 14px}
     } catch (e) {}
   }
   track('open');
-  fadeIn();
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button,a');
     if (b) track('click', { id: b.id || b.dataset.a || '', text: (b.textContent || '').trim().slice(0, 40) });
@@ -176,6 +175,7 @@ p{margin:0 0 14px}
 
   /* foto: si falta el archivo, se oculta el marco */
 $('#open').addEventListener('click', function () {
+  fadeIn();
   go('s-ask1');
 });
 
