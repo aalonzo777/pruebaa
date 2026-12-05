@@ -174,10 +174,10 @@ p{margin:0 0 14px}
   bgm.addEventListener('error', function () { muteBtn.classList.remove('show'); });
 
   /* foto: si falta el archivo, se oculta el marco */
-  $('#img').addEventListener('error', function () { $('#photo').classList.add('none'); });
-
-  $('#open').addEventListener('click', function () { fadeIn(); go('s-msg'); });
-  $('#toAsk').addEventListener('click', function () { go('s-ask1'); });
+$('#open').addEventListener('click', function () {
+  fadeIn();
+  go('s-ask1');
+});
 
   $('#s-ask1').addEventListener('click', function (e) {
     var b = e.target.closest('button');
